@@ -1,9 +1,16 @@
 {
   "name": "phs-app",
-  "author": "DeviasIO",
-  "licence": "MIT",
   "version": "1.0.0",
-  "private": false,
+  "private": true,
+  "description": "React frontend for the PHS health screening event app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phs-screening/phs-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/phs-screening/phs-app/issues"
+  },
+  "homepage": "https://github.com/phs-screening/phs-app#readme",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -18,8 +25,42 @@
     "test:watch": "vitest --watch",
     "test:coverage": "vitest run --coverage"
   },
-  "eslintConfig": {
-    "extends": "react-app"
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/icons-material": "^5.14.15",
+    "@mui/lab": "^5.0.0-alpha.136",
+    "@mui/material": "^5.14.15",
+    "@mui/system": "^7.1.0",
+    "@mui/x-date-pickers": "^8.9.0",
+    "dayjs": "^1.11.13",
+    "formik": "^2.4.6",
+    "history": "^5.3.0",
+    "pdfmake": "^0.2.20",
+    "prop-types": "^15.8.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-feather": "^2.0.10",
+    "react-helmet-async": "^2.0.5",
+    "react-perfect-scrollbar": "^1.5.8",
+    "react-router": "^7.6.1",
+    "react-router-dom": "^7.6.1",
+    "yup": "^1.6.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@vitejs/plugin-react": "^4.6.0",
+    "@vitest/coverage-v8": "^4.1.8",
+    "eslint": "^8.39.0",
+    "eslint-config-prettier": "^10.1.5",
+    "eslint-plugin-react": "^7.37.5",
+    "jsdom": "^28.1.0",
+    "prettier": "3.5.3",
+    "typescript": "^4.9.5",
+    "vite": "^6.3.5",
+    "vitest": "^4.1.8"
   },
   "browserslist": {
     "production": [
@@ -32,81 +73,5 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  },
-  "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.0",
-    "@mui/icons-material": "^5.14.15",
-    "@mui/lab": "^5.0.0-alpha.136",
-    "@mui/material": "^5.14.15",
-    "@mui/styles": "^6.4.8",
-    "@mui/system": "^7.1.0",
-    "@mui/x-date-pickers": "^8.9.0",
-    "axios": "^1.12.2",
-    "clsx": "^2.1.1",
-    "dayjs": "^1.11.13",
-    "formik": "^2.4.6",
-    "history": "^5.3.0",
-    "install": "^0.13.0",
-    "jspdf": "^3.0.1",
-    "jspdf-autotable": "^5.0.2",
-    "lodash": "^4.17.21",
-    "moment": "^2.30.1",
-    "npm": "^11.4.1",
-    "nprogress": "^0.2.0",
-    "pdfmake": "^0.2.20",
-    "prop-types": "^15.8.1",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-feather": "^2.0.10",
-    "react-helmet": "^6.1.0",
-    "react-helmet-async": "^2.0.5",
-    "react-hook-form": "^7.56.4",
-    "react-perfect-scrollbar": "^1.5.8",
-    "react-router": "^7.6.1",
-    "react-router-dom": "^7.6.1",
-    "sshpk": "^1.18.0",
-    "stream": "^0.0.3",
-    "tslib": "^2.8.1",
-    "type-fest": "^4.41.0",
-    "uniforms": "^3.10.0",
-    "uniforms-mui": "^3.10.0",
-    "uuid": "^11.1.0",
-    "yup": "^1.6.1"
-  },
-  "devDependencies": {
-    "@testing-library/jest-dom": "^6.9.1",
-    "@testing-library/react": "^16.3.2",
-    "@testing-library/user-event": "^14.6.1",
-    "@typescript-eslint/eslint-plugin": "^5.62.0",
-    "@typescript-eslint/parser": "^5.62.0",
-    "@vitejs/plugin-react": "^4.6.0",
-    "@vitest/coverage-v8": "^4.1.8",
-    "eslint": "^8.39.0",
-    "eslint-config-prettier": "^10.1.5",
-    "eslint-config-react-app": "^7.0.1",
-    "eslint-plugin-import": "^2.29.1",
-    "eslint-plugin-jest": "^25.7.0",
-    "eslint-plugin-jsx-a11y": "^6.8.0",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^4.6.2",
-    "jsdom": "^28.1.0",
-    "nodemon": "^3.1.10",
-    "prettier": "3.5.3",
-    "typescript": "^4.9.5",
-    "vite": "^6.3.5",
-    "vitest": "^4.1.8"
-  },
-  "description": "Remember to do these:",
-  "main": ".eslintrc.js",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/phs-screening/phs-app.git"
-  },
-  "keywords": [],
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/phs-screening/phs-app/issues"
-  },
-  "homepage": "https://github.com/phs-screening/phs-app#readme"
+  }
 }

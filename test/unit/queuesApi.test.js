@@ -4,12 +4,9 @@ import {
   addPatientsToStationQueue,
   createStationQueue,
   deleteStationQueue,
-  getNextPatientQueueNo,
-  getQueueCounters,
   getQueueEntries,
   removeFirstPatientFromStationQueue,
   removePatientsFromStationQueue,
-  updatePhlebotomyQueueCounter,
 } from '../../src/api/queuesApi'
 
 vi.mock('../../src/apiClient', () => ({
@@ -24,20 +21,10 @@ describe('queuesApi', () => {
     vi.clearAllMocks()
   })
 
-  it('gets queue metadata and next patient number', () => {
-    getNextPatientQueueNo()
+  it('gets queue entries', () => {
     getQueueEntries()
-    getQueueCounters()
 
-    expect(apiPost).toHaveBeenCalledWith('/queues/patients/next-number', {})
-    expect(apiGet).toHaveBeenNthCalledWith(1, '/queues')
-    expect(apiGet).toHaveBeenNthCalledWith(2, '/queue-counters')
-  })
-
-  it('updates the phlebotomy queue counter', () => {
-    updatePhlebotomyQueueCounter(12)
-
-    expect(apiPatch).toHaveBeenCalledWith('/queue-counters/phlebotomy', { seq: 12 })
+    expect(apiGet).toHaveBeenCalledWith('/queues')
   })
 
   it('creates and deletes station queues', () => {

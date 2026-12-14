@@ -12,7 +12,7 @@ The frontend is being migrated away from direct MongoDB/collection terminology a
 Prefer these API wrappers for new code:
 
 ```text
-src/api/apiClient.js     # Shared HTTP client and auth headers
+src/apiClient.js         # Shared HTTP client and auth headers
 src/api/authApi.js       # Login, signup, account deletion, password reset
 src/api/eventDashboardApi.js # Event dashboard summary and incomplete-patient search
 src/api/formsApi.js      # Patient form reads and submissions
@@ -21,16 +21,13 @@ src/api/queuesApi.js     # Station queue reads, add/remove, and restore-last-rem
 src/api/stationsApi.js   # Patient station completion status and eligibility
 src/reports/doctorPdf.js # Doctor consult PDF generation
 src/reports/formAPdf.js  # Form A PDF generation
-src/reports/patientReportPdf.js # Legacy patient report PDF generation
 src/reports/patientReportPdfUpdated.js # Current patient report PDF generation
 src/reports/pdfMake.js   # Shared pdfMake setup
-src/services/stationCounts.js # Backend-first station count recalculation helper
-src/services/stationFallbacks.js # Legacy frontend station rules for migration/offline fallback only
 ```
 
 Form components may still pass legacy collection names such as `registrationForm` or `triageForm`. The bridge in `src/forms/formKeys.js` maps those names to backend form keys such as `registration` and `triage`.
 
-`src/services/mongoDB.js` is now a compatibility facade. Existing callers can continue using helpers like `getSavedData`, `getSavedPatientData`, and `getPreRegDataById`, but the implementation prefers the newer domain routes where a form or patient mapping exists.
+`src/services/patientData.js` wraps the patient and form API calls with retries. Existing callers use helpers like `getSavedData`, `getSavedPatientData`, and `getPreRegDataByIdStrict`.
 
 For new frontend work:
 
@@ -41,11 +38,8 @@ For new frontend work:
 - Use `stationsApi.getPatientStationSummary` for dashboard station display, completion, eligibility, and count data.
 - Use `stationsApi.getPatientStationEligibility` when a report or page needs the Form A style eligibility rows.
 - Use `eventDashboardApi` for event-level summary stats and paginated incomplete-patient search.
-- Use `stationsApi.recalculatePatientStationCounts` instead of writing station counts through generic collection routes.
 - Avoid passing MongoDB collection names from UI components when a domain key is available.
 - Add new form collection-to-key mappings in `src/forms/formKeys.js`.
-- Keep `services/mongoDB.js` compatibility behavior until old callers have been migrated.
-- `src/services/stationCounts.js` is backend-first. Its fallback path delegates to `src/services/stationFallbacks.js`.
 
 ## Station Registry Notes
 
@@ -68,14 +62,6 @@ For yearly station changes:
 5. Add the frontend collection-to-key bridge in `src/forms/formKeys.js` if legacy components still pass a collection name.
 
 To disable a station for the year, prefer setting `active: false` in the backend station registry. This keeps old form data readable while hiding the station from the active dashboard flow.
-
-Stage 8 starts extracting report/PDF responsibilities from `src/api/api.jsx`. `generateDoctorPdf` now lives in `src/reports/doctorPdf.js`, with `src/api/api.jsx` re-exporting it as a compatibility facade so existing callers keep working.
-
-Stage 9 continues that report extraction. `generateFormAPdf` and its private Form A rendering helpers now live in `src/reports/formAPdf.js`, with `src/api/api.jsx` re-exporting it as a compatibility facade for existing callers.
-
-Stage 10A moves the legacy `generate_pdf` jsPDF report and its direct rendering helpers into `src/reports/patientReportPdf.js`. `src/api/api.jsx` continues to re-export those helpers as a compatibility facade for existing callers.
-
-Stage 10B moves `generate_pdf_updated` and its direct pdfMake section helpers into `src/reports/patientReportPdfUpdated.js`. `src/api/api.jsx` continues to re-export those helpers as a compatibility facade for existing callers.
 
 ## Print Queue Admin Search
 

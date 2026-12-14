@@ -27,8 +27,6 @@ export const getUnprintedFormAQueue = (options) => apiGet(withPagination('/formA
 export const getPrintedFormAQueue = (options) =>
   apiGet(withPagination('/formAPdfQueue/printed', options))
 
-export const addFormAQueueEntry = (patientId) => apiPost('/formAPdfQueue', { patientId })
-
 export const markFormAPrinted = (id) => apiPatch(`/formAPdfQueue/${id}`, {})
 
 export const deleteFormAQueueEntry = (id) => apiDelete(`/formAPdfQueue/${id}`)

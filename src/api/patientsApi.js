@@ -26,10 +26,6 @@ export function getPatientNames({ q, page = 1, limit = 20 } = {}) {
   return apiGet(`/patients/names?${params.toString()}`)
 }
 
-export function searchPatientsByInitials(initials) {
-  return apiGet(`/patients/search?initials=${encodeURIComponent(initials)}`)
-}
-
 export function getPatientNameMatches({ initials, page = 1, limit = 10 } = {}) {
   const params = new URLSearchParams({
     initials: String(initials ?? '').trim(),

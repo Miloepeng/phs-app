@@ -7,11 +7,3 @@ export function getCurrentProfile() {
 export function getProfiles() {
   return apiGet('/profiles')
 }
-
-export function getVolunteerProfiles() {
-  return apiGet('/profiles/volunteers')
-}
-
-export function getVolunteerProfileCount() {
-  return apiGet('/profiles/volunteers/count')
-}

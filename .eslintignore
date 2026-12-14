@@ -5,7 +5,6 @@ public/
 node_modules/
 
 src/forms/SummaryForm.jsx
-src/api/api.jsx
 src/pages/Eligibility.jsx
 src/forms/GeriMobilityTabs/GeriPtConsultForm.jsx
 src/forms/GeriMobilityTabs/GeriOtConsultForm.jsx

@@ -1,9 +1,5 @@
 import { apiGet, apiPost } from '../apiClient'
 
-export function getFormsRegistry() {
-  return apiGet('/forms/registry')
-}
-
 export function getPatientForm(patientId, formKey) {
   return apiGet(
     `/patients/${encodeURIComponent(patientId)}/forms/${encodeURIComponent(formKey)}`,

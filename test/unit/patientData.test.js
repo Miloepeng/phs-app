@@ -1,21 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { getPatientForm } from '../../src/api/formsApi'
-import { getPatient, getPatientNames, searchPatientsByInitials } from '../../src/api/patientsApi'
+import { getPatient, getPatientNames } from '../../src/api/patientsApi'
 import {
-  findPatientByInitials,
-  findPatientByInitialsStrict,
-  getAllPatientNames,
   getAllPatientNamesStrict,
   getPatientFormData,
   getPatientFormDataStrict,
-  getPatientNamesList,
   getPatientNamesListStrict,
   getPatientRecord,
   getPatientRecordStrict,
-  getPreRegDataById,
   getPreRegDataByIdStrict,
-  getPreRegDataByName,
-  getPreRegDataByNameStrict,
   getSavedData,
   getSavedPatientData,
 } from '../../src/services/patientData'
@@ -24,7 +17,6 @@ import { withRetry } from '../../src/utils/retryRequest'
 vi.mock('../../src/api/patientsApi', () => ({
   getPatient: vi.fn(),
   getPatientNames: vi.fn(),
-  searchPatientsByInitials: vi.fn(),
 }))
 
 vi.mock('../../src/api/formsApi', () => ({
@@ -68,26 +60,12 @@ describe('patientData', () => {
     )
   })
 
-  it('loads patient names with strict and safe variants', async () => {
+  it('loads patient names strictly', async () => {
     getPatientNames.mockResolvedValueOnce({ data: [{ initials: 'AL' }] })
     await expect(getPatientNamesListStrict({ q: 'A' })).resolves.toEqual([{ initials: 'AL' }])
 
     getPatientNames.mockResolvedValueOnce({})
-    await expect(getPatientNamesList({ q: 'B' })).resolves.toEqual([])
-
-    getPatientNames.mockRejectedValueOnce(new Error('No names'))
-    await expect(getPatientNamesList({ q: 'C' })).resolves.toEqual([])
-  })
-
-  it('finds patients by initials with strict and safe variants', async () => {
-    searchPatientsByInitials.mockResolvedValueOnce({ data: { initials: 'AL' } })
-    await expect(findPatientByInitialsStrict('AL')).resolves.toEqual({ initials: 'AL' })
-
-    searchPatientsByInitials.mockResolvedValueOnce({})
-    await expect(findPatientByInitials('ZZ')).resolves.toEqual({})
-
-    searchPatientsByInitials.mockRejectedValueOnce(new Error('No patient'))
-    await expect(findPatientByInitials('NO')).resolves.toEqual({})
+    await expect(getPatientNamesListStrict({ q: 'B' })).resolves.toEqual([])
   })
 
   it('loads patient form data with normalized form keys', async () => {
@@ -125,25 +103,13 @@ describe('patientData', () => {
 
   it('routes pre-registration lookups by resource name', async () => {
     getPatient.mockResolvedValue({ data: { queueNo: 7 } })
-    searchPatientsByInitials.mockResolvedValue({ data: { initials: 'AL' } })
     getPatientNames.mockResolvedValue({ data: [{ initials: 'AL' }] })
 
-    await expect(getPreRegDataById(7, 'patients')).resolves.toEqual({ queueNo: 7 })
     await expect(getPreRegDataByIdStrict(7, 'patients')).resolves.toEqual({ queueNo: 7 })
-    await expect(getPreRegDataByName('AL', 'patients')).resolves.toEqual({ initials: 'AL' })
-    await expect(getPreRegDataByNameStrict('AL', 'patients')).resolves.toEqual({
-      initials: 'AL',
-    })
-    await expect(getAllPatientNames('patients', { q: 'A' })).resolves.toEqual([
-      { initials: 'AL' },
-    ])
     await expect(getAllPatientNamesStrict('patients', { q: 'A' })).resolves.toEqual([
       { initials: 'AL' },
     ])
 
-    await expect(getPreRegDataByName('AL', 'triageForm')).resolves.toEqual({})
-    await expect(getPreRegDataByNameStrict('AL', 'triageForm')).resolves.toBeNull()
-    await expect(getAllPatientNames('triageForm')).resolves.toEqual([])
     await expect(getAllPatientNamesStrict('triageForm')).resolves.toEqual([])
   })
 })

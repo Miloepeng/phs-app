@@ -4,7 +4,6 @@ import {
   createPatient,
   getPatient,
   getPatientNames,
-  searchPatientsByInitials,
 } from '../../src/api/patientsApi'
 
 vi.mock('../../src/apiClient', () => ({
@@ -47,11 +46,5 @@ describe('patientsApi', () => {
     getPatientNames({ q: '   ', page: 3, limit: 10 })
 
     expect(apiGet).toHaveBeenCalledWith('/patients/names?page=3&limit=10')
-  })
-
-  it('searches patients by encoded initials', () => {
-    searchPatientsByInitials('A/L')
-
-    expect(apiGet).toHaveBeenCalledWith('/patients/search?initials=A%2FL')
   })
 })

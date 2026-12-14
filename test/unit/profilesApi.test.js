@@ -3,8 +3,6 @@ import { apiGet } from '../../src/apiClient'
 import {
   getCurrentProfile,
   getProfiles,
-  getVolunteerProfileCount,
-  getVolunteerProfiles,
 } from '../../src/api/profilesApi'
 
 vi.mock('../../src/apiClient', () => ({
@@ -26,17 +24,5 @@ describe('profilesApi', () => {
     getProfiles()
 
     expect(apiGet).toHaveBeenCalledWith('/profiles')
-  })
-
-  it('gets volunteer profiles', () => {
-    getVolunteerProfiles()
-
-    expect(apiGet).toHaveBeenCalledWith('/profiles/volunteers')
-  })
-
-  it('gets volunteer profile count', () => {
-    getVolunteerProfileCount()
-
-    expect(apiGet).toHaveBeenCalledWith('/profiles/volunteers/count')
   })
 })

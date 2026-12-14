@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { apiGet, apiPost } from '../../src/apiClient'
-import { getFormsRegistry, getPatientForm, submitPatientForm } from '../../src/api/formsApi'
+import { getPatientForm, submitPatientForm } from '../../src/api/formsApi'
 
 vi.mock('../../src/apiClient', () => ({
   apiGet: vi.fn(),
@@ -10,12 +10,6 @@ vi.mock('../../src/apiClient', () => ({
 describe('formsApi', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-  })
-
-  it('gets the forms registry', () => {
-    getFormsRegistry()
-
-    expect(apiGet).toHaveBeenCalledWith('/forms/registry')
   })
 
   it('gets a patient form with encoded path values', () => {

@@ -166,7 +166,6 @@ export async function generate_pdf_updated(
   content.push(...otherScreeningModularitiesSection(reg, geriVision, podiatry))
   content.push(...vaccineSection(vaccine))
   content.push(...sleepApneaSection(hxOsa, reg, triage, triage.triageQ12))
-  //content.push({ text: '', pageBreak: 'before' })
   content.push(
     ...followUpSection(
       reg,
@@ -331,13 +330,6 @@ export function bmiSection(height, weight, bmiString) {
       width: 60,
       margin: [0, 0, 0, 5],
     },
-    // {
-    //   text: 'https://www.healthhub.sg/live-healthy/weight_putting_me_at_risk_of_health_problems',
-    //   style: 'italicSmall',
-    //   fontSize: 7,
-    //   color: 'blue',
-    //   link: 'https://www.healthhub.sg/live-healthy/weight_putting_me_at_risk_of_health_problems',
-    // },
   ]
 
   return [

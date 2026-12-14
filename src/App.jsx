@@ -4,7 +4,6 @@ import { ThemeProvider } from '@mui/material/styles'
 import routes from 'src/routes'
 import React, { useEffect, useState } from 'react'
 import customTheme from './theme'
-// import { isLoggedin } from './services/authSession'
 import { FormContext } from './api/utils'
 import FormSubmitStatusHost from './components/form-components/FormSubmitStatusHost'
 import './App.css'
@@ -23,13 +22,10 @@ export const LoginContext = React.createContext({
 })
 
 const App = () => {
-  // const { setProfile } = useContext(LoginContext)
   const [persistedPatient] = useState(loadPersistedPatient)
   const [patientId, setPatientId] = useState(() => persistedPatient.patientId)
   const [patientInfo, setPatientInfo] = useState(() => persistedPatient.patientInfo)
-  // const [login, isLogin] = useState(isLoggedin())
-  // const profile = undefined
-  const [login, isLogin] = useState(!!localStorage.getItem('authToken')) // start as false, not isLoggedin()
+  const [login, isLogin] = useState(!!localStorage.getItem('authToken'))
   const [profile, setProfile] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('profile')) || null

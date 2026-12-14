@@ -61,7 +61,3 @@ export const FORM_COLLECTION_TO_KEY = {
 export function toFormKey(collectionName) {
   return FORM_COLLECTION_TO_KEY[collectionName] || collectionName
 }
-
-export function hasFormKey(collectionName) {
-  return Boolean(FORM_COLLECTION_TO_KEY[collectionName])
-}

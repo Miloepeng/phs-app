@@ -4,27 +4,9 @@ import msMy from '../../src/api/lang/ms_my.json'
 import taIn from '../../src/api/lang/ta_in.json'
 import zhCn from '../../src/api/lang/zh_cn.json'
 
-const fontMocks = vi.hoisted(() => ({
-  applyBold: vi.fn(),
-  applyNormal: vi.fn(),
-}))
-
-vi.mock('../../src/api/lang/NotoSansSC-normal', () => ({
-  default: {
-    apply: fontMocks.applyNormal,
-  },
-}))
-
-vi.mock('../../src/api/lang/NotoSansSC-bold', () => ({
-  default: {
-    apply: fontMocks.applyBold,
-  },
-}))
-
 import {
   normalizeLangName,
   parseFromLangKey,
-  setLang,
   setLangUpdated,
 } from '../../src/api/langutil'
 
@@ -32,7 +14,6 @@ describe('langutil', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     vi.spyOn(console, 'log').mockImplementation(() => {})
-    vi.stubGlobal('alert', vi.fn())
     setLangUpdated('english')
   })
 
@@ -68,48 +49,6 @@ describe('langutil', () => {
     expect(parseFromLangKey('title')).toBe(enUs.title)
     expect(console.log).toHaveBeenCalledWith(
       'Tried to parse unknown language klingon for report!'
-    )
-  })
-
-  it('applies Mandarin fonts when setting the jsPDF report language', () => {
-    const doc = {
-      setFont: vi.fn(),
-    }
-
-    expect(setLang(doc, 'mandarin')).toBe(true)
-
-    expect(fontMocks.applyNormal).toHaveBeenCalledWith(doc)
-    expect(fontMocks.applyBold).toHaveBeenCalledWith(doc)
-    expect(doc.setFont).toHaveBeenCalledWith('NotoSansSC', 'normal')
-    expect(parseFromLangKey('title')).toBe(zhCn.title)
-  })
-
-  it('alerts and leaves the current jsPDF language unchanged for Tamil', () => {
-    const doc = {
-      setFont: vi.fn(),
-    }
-    setLangUpdated('malay')
-
-    expect(setLang(doc, 'tamil')).toBe(true)
-
-    expect(alert).toHaveBeenCalledWith(
-      'Unfortunately, the report generator does not work with Tamil.\nIf tamil is needed, generate the form manually.'
-    )
-    expect(doc.setFont).not.toHaveBeenCalled()
-    expect(parseFromLangKey('title')).toBe(msMy.title)
-  })
-
-  it('returns false and falls back to English for unknown jsPDF report languages', () => {
-    const doc = {
-      setFont: vi.fn(),
-    }
-    setLangUpdated('mandarin')
-
-    expect(setLang(doc, 'unknown')).toBe(false)
-
-    expect(parseFromLangKey('title')).toBe(enUs.title)
-    expect(console.log).toHaveBeenCalledWith(
-      'Tried to parse unknown language unknown for report!'
     )
   })
 })

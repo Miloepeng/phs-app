@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
   FORM_COLLECTION_TO_KEY,
-  hasFormKey,
   toFormKey,
 } from '../../src/forms/formKeys'
 
@@ -20,13 +19,6 @@ describe('formKeys', () => {
     expect(toFormKey('customForm')).toBe('customForm')
     expect(toFormKey('patients')).toBe('patients')
     expect(toFormKey(undefined)).toBeUndefined()
-  })
-
-  it('detects whether a collection has a known form key mapping', () => {
-    expect(hasFormKey('registrationForm')).toBe(true)
-    expect(hasFormKey('geriMMSEForm')).toBe(true)
-    expect(hasFormKey('patients')).toBe(false)
-    expect(hasFormKey(undefined)).toBe(false)
   })
 
   it('keeps expected compatibility aliases mapped to the same backend key', () => {

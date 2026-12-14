@@ -39,7 +39,6 @@ const SummaryForm = (props) => {
   const [geriOtConsult, setGeriOtConsult] = useState({})
   const [geriEbasDep, setGeriEbasDep] = useState({})
   const [geriAmt, setGeriAmt] = useState({})
-  //const [sacs, setSacs] = useState({})
   const [socialService, setSocialService] = useState({})
   const [doctorSConsult, setDoctorSConsult] = useState({})
   const [dietitiansConsult, setDietiatiansConsult] = useState({})
@@ -209,5 +208,4 @@ SummaryForm.contextType = FormContext
 export default function Summaryform(props) {
   const navigate = useNavigate()
   return <SummaryForm {...props} navigate={navigate} />
-  // return <div>Test...</div>
 }

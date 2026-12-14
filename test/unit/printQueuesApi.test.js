@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { apiDelete, apiGet, apiPatch, apiPost } from '../../src/apiClient'
 import {
   addDoctorPdfQueueEntry,
-  addFormAQueueEntry,
   deleteDoctorPdfQueueEntry,
   deleteFormAQueueEntry,
   getPrintedDoctorPdfQueue,
@@ -55,11 +54,9 @@ describe('printQueuesApi', () => {
   })
 
   it('mutates Form A queue entries', () => {
-    addFormAQueueEntry(7)
     markFormAPrinted(4)
     deleteFormAQueueEntry(4)
 
-    expect(apiPost).toHaveBeenCalledWith('/formAPdfQueue', { patientId: 7 })
     expect(apiPatch).toHaveBeenCalledWith('/formAPdfQueue/4', {})
     expect(apiDelete).toHaveBeenCalledWith('/formAPdfQueue/4')
   })
